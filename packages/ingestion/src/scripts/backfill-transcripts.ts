@@ -18,6 +18,24 @@ function argValue(flag: string): string | undefined {
   return process.argv[index + 1]
 }
 
+async function withTimeout<T>(promise: Promise<T>, ms: number, label: string): Promise<T> {
+  let timer: ReturnType<typeof setTimeout> | undefined
+  try {
+    return await Promise.race([
+      promise,
+      new Promise<T>((_, reject) => {
+        timer = setTimeout(() => reject(new Error(`${label} timed out after ${ms}ms`)), ms)
+      }),
+    ])
+  } finally {
+    if (timer) clearTimeout(timer)
+  }
+}
+
+async function sleep(ms: number): Promise<void> {
+  await new Promise((resolve) => setTimeout(resolve, ms))
+}
+
 async function main() {
   const sourceId = argValue('--source-id')
   const limit = Number(argValue('--limit') || '5')
@@ -52,24 +70,39 @@ async function main() {
 
   let stored = 0
   let failed = 0
-  for (const row of rows) {
-    process.stdout.write(`\n${row.source_id}  ${row.title}\n`)
-    try {
-      const segments = await client.fetchTranscriptWithTimestamps(row.source_id)
-      await insertTranscriptSegments(
-        row.id,
-        segments.map((segment) => ({
-          text: segment.text,
-          startTime: segment.start,
-          endTime: segment.start + segment.duration,
-        }))
-      )
-      await query(`UPDATE videos SET transcript_available = true WHERE id = $1`, [row.id])
-      console.log(`  stored ${segments.length} segments`)
-      stored++
-    } catch (error) {
-      const message = error instanceof Error ? error.message : String(error)
-      console.log(`  failed: ${message}`)
+  for (let i = 0; i < rows.length; i++) {
+    const row = rows[i]
+    process.stdout.write(`\n[${i + 1}/${rows.length}] ${row.source_id}  ${row.title}\n`)
+    let lastError = 'unknown error'
+    let succeeded = false
+    for (let attempt = 1; attempt <= 3; attempt++) {
+      try {
+        const segments = await withTimeout(
+          client.fetchTranscriptWithTimestamps(row.source_id),
+          60_000,
+          row.source_id
+        )
+        await insertTranscriptSegments(
+          row.id,
+          segments.map((segment) => ({
+            text: segment.text,
+            startTime: segment.start,
+            endTime: segment.start + segment.duration,
+          }))
+        )
+        await query(`UPDATE videos SET transcript_available = true WHERE id = $1`, [row.id])
+        console.log(`  stored ${segments.length} segments`)
+        stored++
+        succeeded = true
+        break
+      } catch (error) {
+        lastError = error instanceof Error ? error.message : String(error)
+        console.log(`  attempt ${attempt} failed: ${lastError}`)
+        if (attempt < 3) await sleep(2000 * attempt)
+      }
+    }
+    if (!succeeded) {
+      console.log(`  giving up: ${lastError}`)
       failed++
     }
   }
