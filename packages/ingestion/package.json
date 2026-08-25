@@ -12,6 +12,7 @@
     "add-test-channel": "tsx src/scripts/add-test-channel.ts",
     "add-channels": "tsx src/scripts/add-channels.ts",
     "verify-ingestion": "tsx src/scripts/verify-ingestion.ts",
+    "backfill-transcripts": "tsx src/scripts/backfill-transcripts.ts",
     "test-transcript": "tsx src/scripts/test-transcript-storage.ts",
     "test-transcript-batch": "tsx src/scripts/test-transcript-batch.ts",
     "test-search": "tsx src/scripts/test-search.ts",
@@ -20,11 +21,11 @@
     "watch": "tsx watch src/index.ts"
   },
   "dependencies": {
-    "@scienceviddb/shared": "*",
-    "@scienceviddb/gcp-utils": "*",
     "@scienceviddb/db": "*",
+    "@scienceviddb/gcp-utils": "*",
+    "@scienceviddb/shared": "*",
     "dotenv": "^16.4.1",
-    "youtube-transcript": "^1.2.1"
+    "get-youtube-transcript": "^1.0.0"
   },
   "devDependencies": {
     "@types/node": "^20.11.0",
@@ -32,4 +33,3 @@
     "typescript": "^5.3.3"
   }
 }
-
