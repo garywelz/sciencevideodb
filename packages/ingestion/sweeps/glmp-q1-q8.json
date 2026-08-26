@@ -1,0 +1,65 @@
+{
+  "project": "GLMP",
+  "pilot": ["glmp-q1", "glmp-q8"],
+  "perQuestionCap": 40,
+  "minDurationSec": 90,
+  "maxDurationSec": 7200,
+  "mute": [
+    "c-reactive",
+    "c reactive protein",
+    "inflammation marker",
+    "pokeweed",
+    "chatgpt",
+    "excel formula",
+    "tiktok",
+    "blood test",
+    "hs-crp"
+  ],
+  "questions": {
+    "glmp-q1": {
+      "q": "What validated cAMP receptor protein (CRP) / catabolite activator protein (CAP) binding-site sets exist in the literature?",
+      "queries": [
+        "lac operon transcription E. coli",
+        "cAMP receptor protein bacteria operon",
+        "catabolite activator protein lac operon",
+        "CRP binding site Escherichia coli transcription"
+      ],
+      "keep": [
+        "lac operon",
+        "camp receptor",
+        "cAMP receptor",
+        "catabolite activator",
+        "crp binding",
+        "cap protein"
+      ]
+    },
+    "glmp-q8": {
+      "q": "How is metabolic flux coupled to transcriptional regulation, and where does catabolite repression set the logic?",
+      "queries": [
+        "catabolite repression E. coli",
+        "carbon catabolite repression bacteria",
+        "diauxic shift glucose lactose",
+        "lac operon glucose lactose regulation"
+      ],
+      "keep": [
+        "catabolite repression",
+        "diauxic",
+        "carbon catabolite",
+        "glucose lactose",
+        "lac operon"
+      ]
+    }
+  },
+  "seeds": [
+    {
+      "youtubeId": "ebIpkw3XapE",
+      "questionIds": ["glmp-q1", "glmp-q8"],
+      "note": "Amoeba Sisters — Gene Expression and Regulation (Gary seed)"
+    },
+    {
+      "youtubeId": "N7_K0yl0Egk",
+      "questionIds": ["glmp-q1", "glmp-q8"],
+      "note": "Khan Academy — Operons and gene regulation in bacteria (Gary seed)"
+    }
+  ]
+}

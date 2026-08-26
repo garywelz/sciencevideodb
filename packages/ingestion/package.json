@@ -13,6 +13,7 @@
     "add-channels": "tsx src/scripts/add-channels.ts",
     "verify-ingestion": "tsx src/scripts/verify-ingestion.ts",
     "backfill-transcripts": "tsx src/scripts/backfill-transcripts.ts",
+    "sweep:glmp": "tsx src/scripts/sweep-glmp-videos.ts",
     "test-transcript": "tsx src/scripts/test-transcript-storage.ts",
     "test-transcript-batch": "tsx src/scripts/test-transcript-batch.ts",
     "test-search": "tsx src/scripts/test-search.ts",

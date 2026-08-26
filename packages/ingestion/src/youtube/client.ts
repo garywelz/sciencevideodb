@@ -273,6 +273,51 @@ export class YouTubeClient {
   }
 
   /**
+   * Search public videos. Costs 100 quota units per call.
+   */
+  async searchVideos(
+    query: string,
+    maxResults: number = 25
+  ): Promise<Array<{
+    id: string
+    title: string
+    description: string
+    channelId: string
+    channelTitle: string
+    publishedAt: string
+  }>> {
+    const response = await this.makeRequest<YouTubeApiResponse<{
+      id: { videoId?: string }
+      snippet: {
+        title: string
+        description: string
+        channelId: string
+        channelTitle: string
+        publishedAt: string
+      }
+    }>>('search', {
+      part: 'snippet',
+      q: query,
+      type: 'video',
+      maxResults: Math.min(maxResults, 50),
+      videoCaption: 'closedCaption',
+      relevanceLanguage: 'en',
+      safeSearch: 'none',
+    })
+
+    return (response.items || [])
+      .map((item) => ({
+        id: item.id.videoId || '',
+        title: item.snippet.title,
+        description: item.snippet.description,
+        channelId: item.snippet.channelId,
+        channelTitle: item.snippet.channelTitle,
+        publishedAt: item.snippet.publishedAt,
+      }))
+      .filter((item) => item.id.length === 11)
+  }
+
+  /**
    * Fetch video metadata for multiple videos at once
    */
   async fetchVideoMetadataBatch(videoIds: string[]): Promise<YouTubeVideo[]> {
