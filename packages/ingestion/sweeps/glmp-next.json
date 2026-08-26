@@ -1,0 +1,170 @@
+{
+  "project": "GLMP",
+  "tag": "glmp-sweep",
+  "disciplines": ["biology"],
+  "perQuestionCap": 20,
+  "minDurationSec": 90,
+  "maxDurationSec": 7200,
+  "mute": [
+    "c-reactive",
+    "c reactive protein",
+    "inflammation marker",
+    "pokeweed",
+    "chatgpt",
+    "excel formula",
+    "tiktok",
+    "blood test",
+    "hs-crp",
+    "class switch recombination",
+    "antibody class-switch",
+    "neural network tutorial python",
+    "wikipedia audio",
+    "wikipedia tts",
+    "naruto",
+    "darwin's theory",
+    "ankerberg"
+  ],
+  "questions": {
+    "glmp-q2": {
+      "q": "For which E. coli regulatory circuits does the literature provide activator binding-site evidence strong enough to build a PWM from?",
+      "queries": [
+        "trp operon regulation Escherichia coli",
+        "LexA SOS response transcription bacteria",
+        "transcriptional activator binding site E coli"
+      ],
+      "keep": [
+        "trp operon",
+        "lexa",
+        "sos response",
+        "activator binding",
+        "jaspar",
+        "binding site"
+      ]
+    },
+    "glmp-q3": {
+      "q": "What network motifs recur across transcriptional regulatory networks, and what dynamic behaviour does each motif produce?",
+      "queries": [
+        "feed-forward loop transcription factor",
+        "network motif gene regulation Escherichia coli",
+        "transcriptional regulatory network E coli"
+      ],
+      "keep": [
+        "feed-forward",
+        "feedforward",
+        "network motif",
+        "transcriptional regulatory",
+        "autoregulation"
+      ]
+    },
+    "glmp-q4": {
+      "q": "Which regulatory circuits exhibit bistability or switch-like behaviour, and what evidence establishes the switch rather than a graded response?",
+      "queries": [
+        "genetic toggle switch synthetic biology",
+        "bistability gene expression bacteria",
+        "positive feedback bistable gene circuit"
+      ],
+      "keep": [
+        "toggle switch",
+        "bistab",
+        "hysteresis",
+        "genetic switch",
+        "phenotypic switching"
+      ]
+    },
+    "glmp-q5": {
+      "q": "What synthetic gene circuits have been built and characterised, and how does their designed logic compare to natural circuits?",
+      "queries": [
+        "repressilator synthetic biology",
+        "genetic logic gate circuit",
+        "synthetic gene circuit design"
+      ],
+      "keep": [
+        "repressilator",
+        "genetic logic",
+        "synthetic gene circuit",
+        "synthetic oscillator",
+        "engineered transcriptional"
+      ]
+    },
+    "glmp-q6": {
+      "q": "How are bacterial stress-response regulons organised, and what governs the transition between the resting and induced state?",
+      "queries": [
+        "heat shock regulon Escherichia coli",
+        "stringent response ppGpp bacteria",
+        "sigma factor regulon E coli"
+      ],
+      "keep": [
+        "heat shock",
+        "ppgpp",
+        "stringent response",
+        "sigma factor",
+        "envelope stress",
+        "rpoe"
+      ]
+    },
+    "glmp-q7": {
+      "q": "How do two-component systems and phosphorelays transduce signals into transcriptional output?",
+      "queries": [
+        "two-component system histidine kinase bacteria",
+        "phosphorelay transcription regulation",
+        "quorum sensing transcriptional regulation bacteria"
+      ],
+      "keep": [
+        "two-component",
+        "two component",
+        "phosphorelay",
+        "histidine kinase",
+        "quorum sensing",
+        "response regulator"
+      ]
+    },
+    "glmp-q9": {
+      "q": "What regulatory logic governs developmental commitment and cell-fate decisions, and how is the decision made irreversible?",
+      "queries": [
+        "sporulation initiation Bacillus subtilis",
+        "competence regulation Bacillus subtilis",
+        "cell fate decision transcription factor"
+      ],
+      "keep": [
+        "sporulation",
+        "competence",
+        "bacillus",
+        "cell fate",
+        "lineage commitment"
+      ]
+    },
+    "glmp-q10": {
+      "q": "What computational methods infer regulatory network structure from data, and how are the inferred networks validated?",
+      "queries": [
+        "gene regulatory network inference biology",
+        "Boolean network gene regulation",
+        "single-cell regulatory network inference"
+      ],
+      "keep": [
+        "network inference",
+        "boolean network",
+        "gene regulatory network",
+        "grn",
+        "reconstruction"
+      ]
+    },
+    "glmp-q11": {
+      "q": "By what methods have CRP/CAP binding-site sets and position weight matrices been derived and validated?",
+      "queries": [
+        "position weight matrix transcription factor bacteria",
+        "DNase footprinting transcription factor E coli",
+        "RegulonDB transcription factor binding"
+      ],
+      "keep": [
+        "position weight",
+        "pwm",
+        "dnase footprint",
+        "regulondb",
+        "chip-seq",
+        "chip seq",
+        "footprinting"
+      ]
+    }
+  },
+  "seeds": []
+}

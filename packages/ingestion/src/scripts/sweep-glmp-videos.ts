@@ -1,14 +1,11 @@
 #!/usr/bin/env node
 
 /**
- * GLMP video sweep pilot for glmp-q1 and glmp-q8.
- *
- * Gathers YouTube candidates from declaration-derived queries plus optional
- * manual seeds, gates them, then ingest to Postgres (channel verified).
+ * Question-scoped video sweep (GLMP / ATAP).
  *
  *   npx tsx src/scripts/sweep-glmp-videos.ts --dry-run
- *   npx tsx src/scripts/sweep-glmp-videos.ts --ingest
- *   npx tsx src/scripts/sweep-glmp-videos.ts --ingest --seeds-only
+ *   npx tsx src/scripts/sweep-glmp-videos.ts --config sweeps/glmp-next.json --ingest
+ *   npx tsx src/scripts/sweep-glmp-videos.ts --config sweeps/atap-q1-q4.json --ingest
  */
 
 import { readFileSync } from 'node:fs'
@@ -29,6 +26,8 @@ import type { ChannelRegistry } from '@scienceviddb/shared'
 
 type SweepConfig = {
   project: string
+  tag?: string
+  disciplines?: string[]
   perQuestionCap: number
   minDurationSec: number
   maxDurationSec: number
@@ -51,9 +50,22 @@ const ingest = process.argv.includes('--ingest')
 const seedsOnly = process.argv.includes('--seeds-only')
 const dryRun = !ingest
 
+function argValue(flag: string): string | undefined {
+  const index = process.argv.indexOf(flag)
+  if (index >= 0 && process.argv[index + 1] && !process.argv[index + 1].startsWith('--')) {
+    return process.argv[index + 1]
+  }
+  return undefined
+}
+
 function loadConfig(): SweepConfig {
   const here = dirname(fileURLToPath(import.meta.url))
-  const path = join(here, '../../sweeps/glmp-q1-q8.json')
+  const requested = argValue('--config')
+  const path = requested
+    ? (requested.includes('/') || requested.includes('\\')
+        ? requested
+        : join(here, '../../', requested))
+    : join(here, '../../sweeps/glmp-q1-q8.json')
   return JSON.parse(readFileSync(path, 'utf8')) as SweepConfig
 }
 
@@ -73,7 +85,8 @@ function kept(text: string, keep: string[]): boolean {
 async function ensureChannel(
   client: YouTubeClient,
   youtubeChannelId: string,
-  fallbackName: string
+  fallbackName: string,
+  config: SweepConfig
 ): Promise<ChannelRegistry> {
   const info = await client.fetchChannelInfo(youtubeChannelId)
   if (info.id !== youtubeChannelId) {
@@ -90,23 +103,24 @@ async function ensureChannel(
     channelName: info.title || fallbackName,
     channelUrl: YouTubeClient.getChannelUrl(info.id),
     source: 'youtube',
-    disciplines: ['biology'],
+    disciplines: (config.disciplines || ['biology']) as ChannelRegistry['disciplines'],
     priority: 6,
     updateCadence: 'weekly',
     isActive: true,
     lastCheckedAt: null,
     lastVideoAt: null,
-    tags: ['glmp-sweep'],
-    metadata: { via: 'glmp-video-sweep', description: info.description || '' },
+    tags: [config.tag || 'question-sweep'],
+    metadata: { via: `${config.project.toLowerCase()}-video-sweep`, description: info.description || '' },
   })
 }
 
 async function ingestOne(
   client: YouTubeClient,
   video: YouTubeVideo,
-  questionIds: string[]
+  questionIds: string[],
+  config: SweepConfig
 ): Promise<'new' | 'updated'> {
-  const channel = await ensureChannel(client, video.channelId, video.channelTitle)
+  const channel = await ensureChannel(client, video.channelId, video.channelTitle, config)
   const existing = await getVideoBySourceId(video.id, 'youtube')
   const record = YouTubeClient.convertToVideoRecord(video, channel.channelId)
   const priorMeta =
@@ -130,8 +144,8 @@ async function ingestOne(
   const saved = await upsertVideo(
     {
       ...record,
-      disciplines: ['biology'],
-      tags: [...new Set([...(record.tags || []), 'glmp-sweep', ...questionIds])],
+      disciplines: config.disciplines || record.disciplines || ['biology'],
+      tags: [...new Set([...(record.tags || []), config.tag || 'question-sweep', ...questionIds])],
       transcriptAvailable: transcriptOk,
       embeddingId: existing?.embeddingId ?? null,
       searchIndexId: existing?.searchIndexId ?? null,
@@ -139,7 +153,7 @@ async function ingestOne(
         ...priorMeta,
         ...record.metadata,
         question_scope_ids: scopes,
-        glmp_sweep: true,
+        sweep_project: config.project,
       },
     },
     channel.id
@@ -161,6 +175,7 @@ async function ingestOne(
 
 async function main() {
   const config = loadConfig()
+  console.log(`Sweep ${config.project}  questions=${Object.keys(config.questions).join(',')}  cap=${config.perQuestionCap}`)
   const apiKey = await getYouTubeApiKey()
   const client = new YouTubeClient(apiKey)
   const byId = new Map<string, Candidate>()
@@ -208,6 +223,13 @@ async function main() {
   const accepted: Candidate[] = []
   const rejected: Array<{ id: string; title: string; reason: string }> = []
   const perQuestion = new Map<string, number>()
+  const alreadyInDb = new Set<string>()
+  if (ingest) {
+    for (const candidate of byId.values()) {
+      const existing = await getVideoBySourceId(candidate.video.id, 'youtube')
+      if (existing) alreadyInDb.add(candidate.video.id)
+    }
+  }
 
   for (const candidate of byId.values()) {
     const text = haystack(candidate.video)
@@ -247,10 +269,13 @@ async function main() {
       continue
     }
 
-    const room = candidate.questionIds.filter((qid) => {
-      const used = perQuestion.get(qid) || 0
-      return used < config.perQuestionCap
-    })
+    const already = alreadyInDb.has(candidate.video.id)
+    const room = already
+      ? candidate.questionIds
+      : candidate.questionIds.filter((qid) => {
+          const used = perQuestion.get(qid) || 0
+          return used < config.perQuestionCap
+        })
     if (room.length === 0) {
       rejected.push({
         id: candidate.video.id,
@@ -261,8 +286,10 @@ async function main() {
     }
 
     candidate.questionIds = room
-    for (const qid of room) {
-      perQuestion.set(qid, (perQuestion.get(qid) || 0) + 1)
+    if (!already) {
+      for (const qid of room) {
+        perQuestion.set(qid, (perQuestion.get(qid) || 0) + 1)
+      }
     }
     accepted.push(candidate)
   }
@@ -294,7 +321,7 @@ async function main() {
       `\n${candidate.video.id}  ${candidate.video.title}\n`
     )
     try {
-      const result = await ingestOne(client, candidate.video, candidate.questionIds)
+      const result = await ingestOne(client, candidate.video, candidate.questionIds, config)
       if (result === 'new') created++
       else updated++
       console.log(`  ${result}`)

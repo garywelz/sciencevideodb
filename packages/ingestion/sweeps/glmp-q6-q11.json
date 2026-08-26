@@ -1,0 +1,91 @@
+{
+  "project": "GLMP",
+  "tag": "glmp-sweep",
+  "disciplines": ["biology"],
+  "perQuestionCap": 18,
+  "minDurationSec": 90,
+  "maxDurationSec": 7200,
+  "mute": [
+    "c-reactive",
+    "c reactive protein",
+    "inflammation marker",
+    "pokeweed",
+    "chatgpt",
+    "excel formula",
+    "tiktok",
+    "blood test",
+    "hs-crp",
+    "class switch recombination",
+    "antibody class-switch",
+    "neural network tutorial python",
+    "wikipedia audio",
+    "wikipedia tts",
+    "naruto",
+    "darwin's theory",
+    "ankerberg",
+    "creationism",
+    "anker pulse",
+    "anker power",
+    "pulse width modulation",
+    "pwm fan",
+    "pwm controller",
+    "arduino pwm",
+    "ai-powered",
+    "biomedical relationships",
+    "nlp",
+    "biodesign",
+    "diverticul",
+    "ask a nurse",
+    "level up rn"
+  ],
+  "questions": {
+    "glmp-q6": {
+      "q": "How are bacterial stress-response regulons organised, and what governs the transition between the resting and induced state?",
+      "queries": [
+        "stress regulon Escherichia coli",
+        "rpoS sigma factor stress response",
+        "rpoH heat shock E coli",
+        "soxS oxidative stress E coli",
+        "stringent response ppGpp bacteria",
+        "heat shock regulon Escherichia coli",
+        "alternative sigma factors bacteria"
+      ],
+      "keep": [
+        "stress regulon",
+        "rpos",
+        "rpoh",
+        "soxs",
+        "mara",
+        "oxidative stress",
+        "heat shock",
+        "sigma factor",
+        "stringent response",
+        "ppgpp",
+        "envelope stress",
+        "rpoe"
+      ]
+    },
+    "glmp-q11": {
+      "q": "By what methods have CRP/CAP binding-site sets and position weight matrices been derived and validated?",
+      "queries": [
+        "position weight matrix transcription factor lecture",
+        "RegulonDB tutorial",
+        "PWM motif gene regulation lecture",
+        "sequence logo transcription factor binding"
+      ],
+      "keep": [
+        "pwm",
+        "position weight matrix",
+        "regulondb",
+        "sequence logo",
+        "binding site motif",
+        "position weight",
+        "jaspar",
+        "sequence motif",
+        "binding motif",
+        "transcription factor binding"
+      ]
+    }
+  },
+  "seeds": []
+}
