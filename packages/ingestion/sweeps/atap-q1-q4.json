@@ -1,0 +1,141 @@
+{
+  "project": "ATAP",
+  "tag": "atap-sweep",
+  "disciplines": ["mathematics", "cs"],
+  "perQuestionCap": 20,
+  "minDurationSec": 90,
+  "maxDurationSec": 7200,
+  "mute": [
+    "cryptocurrency",
+    "stock price",
+    "tiktok",
+    "chatgpt",
+    "leetcode",
+    "job interview",
+    "wikipedia audio",
+    "wikipedia tts",
+    "kiddie math",
+    "science videos for kids"
+  ],
+  "questions": {
+    "atap-q1": {
+      "q": "What is the current state of work on representing proofs as structured objects, and how does the eight-role proof-graph vocabulary relate to it?",
+      "queries": [
+        "proof nets linear logic lecture",
+        "Curry-Howard correspondence natural deduction",
+        "proof assistant Lean Coq introduction"
+      ],
+      "keep": [
+        "proof net",
+        "curry-howard",
+        "curry howard",
+        "natural deduction",
+        "proof assistant",
+        "lean theorem",
+        "coq",
+        "isabelle"
+      ]
+    },
+    "atap-q2": {
+      "q": "Which further classical proofs contain algorithm capsules, and which domains should the ATAP corpus cover next?",
+      "queries": [
+        "Gödel incompleteness theorem explained",
+        "diagonalization argument Cantor Gödel",
+        "constructive proof mathematics lecture"
+      ],
+      "keep": [
+        "incompleteness",
+        "diagonal",
+        "gödel",
+        "godel",
+        "goedel",
+        "constructive proof",
+        "independence"
+      ]
+    },
+    "atap-q3": {
+      "q": "What methods exist for measuring structural similarity between labeled directed graphs?",
+      "queries": [
+        "graph edit distance algorithm explained",
+        "subgraph isomorphism algorithm lecture",
+        "graph embedding structural similarity"
+      ],
+      "keep": [
+        "graph edit",
+        "subgraph isomorphism",
+        "graph embedding",
+        "graph similarity",
+        "structural similarity"
+      ]
+    },
+    "atap-q4": {
+      "q": "How have formal methods been applied to biological and other non-mathematical systems?",
+      "queries": [
+        "Boolean network model gene regulation",
+        "model checking systems biology",
+        "formal verification biological system"
+      ],
+      "keep": [
+        "boolean network",
+        "model checking",
+        "formal verification",
+        "qualitative model",
+        "systems biology"
+      ]
+    }
+  },
+  "seeds": [
+    { "youtubeId": "f8CKGoP3_us", "questionIds": ["atap-q1"], "note": "dry-run accepted" },
+    { "youtubeId": "iaH0Mx926CU", "questionIds": ["atap-q1"], "note": "dry-run accepted" },
+    { "youtubeId": "KoNpBvvXOa4", "questionIds": ["atap-q1"], "note": "dry-run accepted" },
+    { "youtubeId": "w-dTTlVwVgY", "questionIds": ["atap-q1"], "note": "dry-run accepted" },
+    { "youtubeId": "4umf8Zhjy7c", "questionIds": ["atap-q1"], "note": "dry-run accepted" },
+    { "youtubeId": "5tS4j_A1ZvU", "questionIds": ["atap-q1"], "note": "dry-run accepted" },
+    { "youtubeId": "-A1tVNTHUFw", "questionIds": ["atap-q1"], "note": "dry-run accepted" },
+    { "youtubeId": "PbudbTclHNw", "questionIds": ["atap-q1"], "note": "dry-run accepted" },
+    { "youtubeId": "xb70OdDHhTo", "questionIds": ["atap-q1"], "note": "dry-run accepted" },
+    { "youtubeId": "4NQZyGSY09k", "questionIds": ["atap-q1"], "note": "dry-run accepted" },
+    { "youtubeId": "eCwIv_3_j5w", "questionIds": ["atap-q1"], "note": "dry-run accepted" },
+    { "youtubeId": "I4pQbo5MQOs", "questionIds": ["atap-q2"], "note": "dry-run accepted" },
+    { "youtubeId": "O4ndIDcDSGc", "questionIds": ["atap-q2"], "note": "dry-run accepted" },
+    { "youtubeId": "OH-ybecvuEo", "questionIds": ["atap-q2"], "note": "dry-run accepted" },
+    { "youtubeId": "HeQX2HjkcNo", "questionIds": ["atap-q2"], "note": "dry-run accepted" },
+    { "youtubeId": "Y5trjR5aw0k", "questionIds": ["atap-q2"], "note": "dry-run accepted" },
+    { "youtubeId": "PpSxqde0af4", "questionIds": ["atap-q2"], "note": "dry-run accepted" },
+    { "youtubeId": "S2uzs011HpM", "questionIds": ["atap-q2"], "note": "dry-run accepted" },
+    { "youtubeId": "mccoBBf0VDM", "questionIds": ["atap-q2"], "note": "dry-run accepted" },
+    { "youtubeId": "gd6-12ClN14", "questionIds": ["atap-q2"], "note": "dry-run accepted" },
+    { "youtubeId": "zIQTKrnkXxw", "questionIds": ["atap-q2"], "note": "dry-run accepted" },
+    { "youtubeId": "la6BK5X2LI8", "questionIds": ["atap-q2"], "note": "dry-run accepted" },
+    { "youtubeId": "K7lfoMM3ook", "questionIds": ["atap-q2"], "note": "dry-run accepted" },
+    { "youtubeId": "V6d9aci-WL4", "questionIds": ["atap-q2"], "note": "dry-run accepted" },
+    { "youtubeId": "pkoiInheHF0", "questionIds": ["atap-q2"], "note": "dry-run accepted" },
+    { "youtubeId": "9x7lIzyzQNk", "questionIds": ["atap-q2"], "note": "dry-run accepted" },
+    { "youtubeId": "VkL3BcKEB6Y", "questionIds": ["atap-q2"], "note": "dry-run accepted" },
+    { "youtubeId": "iqX8m3wBfSc", "questionIds": ["atap-q2"], "note": "dry-run accepted" },
+    { "youtubeId": "BR4LyLo_US0", "questionIds": ["atap-q2"], "note": "dry-run accepted" },
+    { "youtubeId": "G0a6mMDmtd0", "questionIds": ["atap-q2"], "note": "dry-run accepted" },
+    { "youtubeId": "EAXxORT32wI", "questionIds": ["atap-q3"], "note": "dry-run accepted" },
+    { "youtubeId": "4Ia5QzQ_QNI", "questionIds": ["atap-q3"], "note": "dry-run accepted" },
+    { "youtubeId": "90KCgPtEIKw", "questionIds": ["atap-q3"], "note": "dry-run accepted" },
+    { "youtubeId": "o_6Ov-Isr6c", "questionIds": ["atap-q3"], "note": "dry-run accepted" },
+    { "youtubeId": "So6MK_FcP4E", "questionIds": ["atap-q4"], "note": "dry-run accepted" },
+    { "youtubeId": "Ly9BHuJAsis", "questionIds": ["atap-q4"], "note": "dry-run accepted" },
+    { "youtubeId": "XQyy0iAlCq8", "questionIds": ["atap-q4"], "note": "dry-run accepted" },
+    { "youtubeId": "MaRi445dUBk", "questionIds": ["atap-q4"], "note": "dry-run accepted" },
+    { "youtubeId": "IyubjrMXNIw", "questionIds": ["atap-q4"], "note": "dry-run accepted" },
+    { "youtubeId": "8eR_wYYDOhA", "questionIds": ["atap-q4"], "note": "dry-run accepted" },
+    { "youtubeId": "i59JDQ9hk10", "questionIds": ["atap-q4"], "note": "dry-run accepted" },
+    { "youtubeId": "33agmuUoJIg", "questionIds": ["atap-q4"], "note": "dry-run accepted" },
+    { "youtubeId": "8w6EPc_Lovw", "questionIds": ["atap-q4"], "note": "dry-run accepted" },
+    { "youtubeId": "lq3ic8evlQQ", "questionIds": ["atap-q4"], "note": "dry-run accepted" },
+    { "youtubeId": "aI4xR32gJBQ", "questionIds": ["atap-q4"], "note": "dry-run accepted" },
+    { "youtubeId": "6tZdpA5xO-Q", "questionIds": ["atap-q4"], "note": "dry-run accepted" },
+    { "youtubeId": "pk5FfTwiz5E", "questionIds": ["atap-q4"], "note": "dry-run accepted" },
+    { "youtubeId": "v3jEvbKurJ4", "questionIds": ["atap-q4"], "note": "dry-run accepted" },
+    { "youtubeId": "ZUdRpl2V3To", "questionIds": ["atap-q4"], "note": "dry-run accepted" },
+    { "youtubeId": "5LvJlkFThjY", "questionIds": ["atap-q4"], "note": "dry-run accepted" },
+    { "youtubeId": "V643mrBYhpk", "questionIds": ["atap-q4"], "note": "dry-run accepted" },
+    { "youtubeId": "EwWaJo666XQ", "questionIds": ["atap-q4"], "note": "dry-run accepted" }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "project": "ATAP",
+  "tag": "atap-sweep",
+  "disciplines": ["mathematics", "cs"],
+  "perQuestionCap": 18,
+  "minDurationSec": 90,
+  "maxDurationSec": 7200,
+  "mute": [
+    "cryptocurrency",
+    "stock price",
+    "tiktok",
+    "chatgpt",
+    "leetcode",
+    "job interview",
+    "wikipedia audio",
+    "wikipedia tts",
+    "kiddie math",
+    "science videos for kids",
+    "neo4j",
+    "feature store",
+    "cs224w",
+    "graph embeddings with feature",
+    "stock",
+    "latex",
+    "typeset",
+    "proofpack",
+    "set addition",
+    "modeling lemma",
+    "groups of bounded exponent"
+  ],
+  "questions": {
+    "atap-q3": {
+      "q": "What methods exist for measuring structural similarity between labeled directed graphs (proof graphs / labeled DAGs), not Neo4j or CS224W embeddings?",
+      "queries": [
+        "proof graph lecture",
+        "labeled DAG similarity theorem",
+        "homomorphism densities graph lecture",
+        "formula tree proof assistant",
+        "derivation tree natural deduction lecture",
+        "proof net lecture"
+      ],
+      "keep": [
+        "proof graph",
+        "labeled dag",
+        "homomorphism",
+        "derivation tree",
+        "proof net",
+        "natural deduction",
+        "sequent",
+        "formula tree",
+        "graph homomorphism",
+        "dag similarity"
+      ]
+    }
+  },
+  "seeds": []
+}

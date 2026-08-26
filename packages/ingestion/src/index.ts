@@ -25,7 +25,7 @@ import type { IngestionStatus, VideoRecord } from '@scienceviddb/shared'
 /**
  * Ingest videos for a specific channel
  */
-async function ingestChannel(channelId: string): Promise<IngestionStatus> {
+async function ingestChannel(channelId: string, maxResults: number = 50): Promise<IngestionStatus> {
   const startedAt = new Date()
   const status: IngestionStatus = {
     channelId,
@@ -75,7 +75,7 @@ async function ingestChannel(channelId: string): Promise<IngestionStatus> {
     const youtubeVideos = await youtubeClient.fetchChannelVideos(
       channelId,
       publishedAfter,
-      50 // Fetch up to 50 videos at a time
+      maxResults
     )
     console.log(`✅ Found ${youtubeVideos.length} videos from YouTube\n`)
 
@@ -252,6 +252,13 @@ async function main() {
   const args = process.argv.slice(2)
   
   try {
+    const limitIndex = args.indexOf('--limit')
+    const maxResults = limitIndex >= 0 ? Number(args[limitIndex + 1]) : 50
+    if (!Number.isFinite(maxResults) || maxResults <= 0) {
+      console.error('Error: --limit requires a positive number')
+      process.exit(1)
+    }
+
     if (args.includes('--all')) {
       await ingestAllChannels()
     } else if (args.includes('--channel')) {
@@ -260,16 +267,16 @@ async function main() {
       if (!channelId) {
         console.error('Error: --channel requires a channel ID')
         console.log('\nUsage:')
-        console.log('  npm run ingest -- --channel <channel-id>')
+        console.log('  npm run ingest -- --channel <channel-id> [--limit N]')
         process.exit(1)
       }
-      await ingestChannel(channelId)
+      await ingestChannel(channelId, maxResults)
     } else {
       console.log('Usage:')
       console.log('  npm run ingest -- --all                    - Ingest all channels due for update')
-      console.log('  npm run ingest -- --channel <channel-id>   - Ingest specific channel')
+      console.log('  npm run ingest -- --channel <channel-id> [--limit N]')
       console.log('\nExamples:')
-      console.log('  npm run ingest -- --channel UC_x5XG1OV2P6uZZ5FSM9Ttw')
+      console.log('  npm run ingest -- --channel UC_x5XG1OV2P6uZZ5FSM9Ttw --limit 5')
       process.exit(1)
     }
   } catch (error) {

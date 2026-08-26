@@ -273,6 +273,51 @@ export class YouTubeClient {
   }
 
   /**
+   * Search public videos. Costs 100 quota units per call.
+   */
+  async searchVideos(
+    query: string,
+    maxResults: number = 25
+  ): Promise<Array<{
+    id: string
+    title: string
+    description: string
+    channelId: string
+    channelTitle: string
+    publishedAt: string
+  }>> {
+    const response = await this.makeRequest<YouTubeApiResponse<{
+      id: { videoId?: string }
+      snippet: {
+        title: string
+        description: string
+        channelId: string
+        channelTitle: string
+        publishedAt: string
+      }
+    }>>('search', {
+      part: 'snippet',
+      q: query,
+      type: 'video',
+      maxResults: Math.min(maxResults, 50),
+      videoCaption: 'closedCaption',
+      relevanceLanguage: 'en',
+      safeSearch: 'none',
+    })
+
+    return (response.items || [])
+      .map((item) => ({
+        id: item.id.videoId || '',
+        title: item.snippet.title,
+        description: item.snippet.description,
+        channelId: item.snippet.channelId,
+        channelTitle: item.snippet.channelTitle,
+        publishedAt: item.snippet.publishedAt,
+      }))
+      .filter((item) => item.id.length === 11)
+  }
+
+  /**
    * Fetch video metadata for multiple videos at once
    */
   async fetchVideoMetadataBatch(videoIds: string[]): Promise<YouTubeVideo[]> {
@@ -377,51 +422,18 @@ export class YouTubeClient {
 
   /**
    * Fetch transcript/captions for a video
-   * 
-   * Uses youtube-transcript package for public videos (simpler, no OAuth required)
-   * Falls back to checking captions availability via API if transcript fetch fails
+   *
+   * Public timedtext calls return HTTP 200 with an empty body unless the
+   * request includes a video-bound PoToken. Official captions.download only
+   * works for videos we own, so we mint a PoToken and fetch json3 captions.
    */
   async fetchTranscript(videoId: string, languageCode: string = 'en'): Promise<string> {
-    try {
-      // Use youtube-transcript package for public videos
-      // This doesn't require OAuth and works well for most public videos
-      const { YoutubeTranscript } = await import('youtube-transcript')
-      
-      try {
-        const transcriptItems = await YoutubeTranscript.fetchTranscript(videoId, {
-          lang: languageCode,
-        })
-
-        // Combine all transcript segments into full text
-        const fullText = transcriptItems
-          .map((item) => item.text)
-          .join(' ')
-          .trim()
-
-        if (!fullText) {
-          throw new Error('Transcript is empty')
-        }
-
-        return fullText
-      } catch (transcriptError) {
-        // If youtube-transcript fails, check if captions exist via API
-        const hasCaptions = await this.hasCaptions(videoId)
-        
-        if (!hasCaptions) {
-          throw new Error(`No captions available for video ${videoId}`)
-        }
-
-        // Captions exist but couldn't fetch - might be private or region-restricted
-        const message =
-          transcriptError instanceof Error ? transcriptError.message : String(transcriptError)
-        throw new Error(
-          `Failed to fetch transcript (captions may be private or restricted): ${message}`
-        )
-      }
-    } catch (error) {
-      const message = error instanceof Error ? error.message : String(error)
-      throw new Error(`Failed to fetch transcript: ${message}`)
+    const segments = await this.fetchTranscriptWithTimestamps(videoId, languageCode)
+    const fullText = segments.map((item) => item.text).join(' ').trim()
+    if (!fullText) {
+      throw new Error(`Transcript is empty for video ${videoId}`)
     }
+    return fullText
   }
 
   /**
@@ -460,93 +472,33 @@ export class YouTubeClient {
 
   /**
    * Fetch transcript with timestamps
-   * First tries youtube-transcript library (no quota), then falls back to API method
+   *
+   * Uses a PoToken-aware caption fetch. Returning an empty array is treated as
+   * failure — YouTube's 2026 timedtext endpoint answers empty 200s without a token.
    */
   async fetchTranscriptWithTimestamps(
     videoId: string,
     languageCode: string = 'en'
   ): Promise<Array<{ text: string; start: number; duration: number }>> {
-    // Try youtube-transcript library first (no API quota needed)
     try {
-      const { YoutubeTranscript } = await import('youtube-transcript')
-      
-      const transcriptItems = await YoutubeTranscript.fetchTranscript(videoId, {
-        lang: languageCode,
+      const { getTranscript } = await import('get-youtube-transcript')
+      const result = await getTranscript(videoId, {
+        languages: [languageCode, 'en'],
       })
 
-      if (transcriptItems.length > 0) {
-        return transcriptItems.map((item) => ({
-          text: item.text,
-          start: item.offset / 1000, // Convert milliseconds to seconds
-          duration: item.duration / 1000, // Convert milliseconds to seconds
-        }))
+      if (!result.segments.length) {
+        throw new Error('Empty transcript body (missing or rejected PoToken)')
       }
-      
-      // If empty, try API method
-      throw new Error('Library returned empty array')
-    } catch (libraryError) {
-      // Fall back to YouTube API method (uses quota but more reliable)
-      try {
-        const captionTracks = await this.getCaptionTracks(videoId)
-        
-        if (captionTracks.length === 0) {
-          throw new Error('No caption tracks available')
-        }
 
-        // Find the best matching caption track
-        let captionTrack = captionTracks.find((track) => track.language === languageCode)
-        if (!captionTrack) {
-          // Fall back to English or first available
-          captionTrack = captionTracks.find((track) => track.language.startsWith('en')) || captionTracks[0]
-        }
-
-        // Try to fetch transcript from YouTube's public endpoint
-        // Note: This works for public videos without OAuth
-        const transcriptUrl = `https://www.youtube.com/api/timedtext?v=${videoId}&lang=${captionTrack.language}&fmt=srv3`
-        
-        const response = await fetch(transcriptUrl)
-        if (!response.ok) {
-          throw new Error(`Failed to fetch transcript: ${response.statusText}`)
-        }
-
-        const xmlText = await response.text()
-        
-        // Parse XML transcript (YouTube's timedtext format)
-        return this.parseTimedTextXML(xmlText)
-      } catch (apiError) {
-        const libMsg = libraryError instanceof Error ? libraryError.message : String(libraryError)
-        const apiMsg = apiError instanceof Error ? apiError.message : String(apiError)
-        throw new Error(`Failed to fetch transcript (Library: ${libMsg}, API: ${apiMsg})`)
-      }
+      return result.segments.map((segment) => ({
+        text: segment.text,
+        start: segment.start,
+        duration: segment.duration,
+      }))
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error)
+      throw new Error(`Failed to fetch transcript: ${message}`)
     }
-  }
-
-  /**
-   * Parse YouTube's timedtext XML format
-   */
-  private parseTimedTextXML(xmlText: string): Array<{ text: string; start: number; duration: number }> {
-    const segments: Array<{ text: string; start: number; duration: number }> = []
-    
-    // Simple XML parsing for timedtext format
-    // Format: <text start="0.0" dur="2.5">Hello world</text>
-    const textRegex = /<text\s+start="([\d.]+)"\s+dur="([\d.]+)"[^>]*>([^<]+)<\/text>/g
-    let match
-    
-    while ((match = textRegex.exec(xmlText)) !== null) {
-      const start = parseFloat(match[1])
-      const duration = parseFloat(match[2])
-      const text = match[3].trim()
-      
-      if (text) {
-        segments.push({
-          text,
-          start,
-          duration,
-        })
-      }
-    }
-    
-    return segments
   }
 
   /**
