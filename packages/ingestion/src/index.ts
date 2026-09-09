@@ -7,6 +7,9 @@
  * extracts transcripts, generates embeddings, and indexes them.
  */
 
+import { readFileSync } from 'node:fs'
+import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { YouTubeClient } from './youtube/client'
 import { getYouTubeApiKey } from '@scienceviddb/gcp-utils'
 import {
@@ -17,10 +20,22 @@ import {
   upsertVideo,
   getVideoBySourceId,
   insertTranscriptSegments,
+  query,
   type ChannelRegistry,
 } from '@scienceviddb/db'
 import { close as closeDatabase } from '@scienceviddb/db'
 import type { IngestionStatus, VideoRecord } from '@scienceviddb/shared'
+
+type CuratedChannelFile = {
+  channels: Array<{ channelId: string; channelName: string }>
+}
+
+function loadCuratedChannels(): CuratedChannelFile['channels'] {
+  const here = dirname(fileURLToPath(import.meta.url))
+  const path = join(here, '../config/curated-channels.json')
+  const parsed = JSON.parse(readFileSync(path, 'utf8')) as CuratedChannelFile
+  return parsed.channels
+}
 
 /**
  * Ingest videos for a specific channel
@@ -248,6 +263,56 @@ async function ingestAllChannels(): Promise<void> {
   console.log('='.repeat(60) + '\n')
 }
 
+/**
+ * Incremental ingest for the original catalog only (weekly recency).
+ * Never uses getChannelsDueForUpdate — that includes sweep one-offs.
+ */
+async function ingestCuratedChannels(maxResults: number): Promise<void> {
+  const curated = loadCuratedChannels()
+  console.log(`Starting curated recency ingest (${curated.length} allowlisted channels, limit ${maxResults})\n`)
+
+  const results: Array<{ channelName: string; status: IngestionStatus }> = []
+
+  for (const entry of curated) {
+    const channel = await getChannelByChannelId(entry.channelId)
+    if (!channel) {
+      console.log(`⏭️  Skip ${entry.channelName}: not in channels table`)
+      continue
+    }
+    const status = await ingestChannel(channel.channelId, maxResults)
+    results.push({ channelName: channel.channelName, status })
+  }
+
+  console.log('\n' + '='.repeat(60))
+  console.log('SUMMARY - Curated channels')
+  console.log('='.repeat(60))
+  console.log(`Allowlisted: ${curated.length}`)
+  console.log(`Ran: ${results.length}`)
+  console.log(`Successful: ${results.filter((r) => r.status.status === 'completed').length}`)
+  console.log(`Failed: ${results.filter((r) => r.status.status === 'failed').length}`)
+  console.log(`Total new videos: ${results.reduce((sum, r) => sum + r.status.videosNew, 0)}`)
+  console.log('='.repeat(60) + '\n')
+}
+
+async function listCuratedChannels(): Promise<void> {
+  const curated = loadCuratedChannels()
+  console.log('Curated recency allowlist\n')
+  for (const entry of curated) {
+    const channel = await getChannelByChannelId(entry.channelId)
+    if (!channel) {
+      console.log(`  MISSING  ${entry.channelName}\t${entry.channelId}`)
+      continue
+    }
+    const count = await query<{ n: number }>(
+      'SELECT COUNT(*)::int AS n FROM videos WHERE channel_id = $1',
+      [channel.id]
+    )
+    console.log(
+      `  ${channel.channelName}\t${channel.channelId}\tvideos=${count.rows[0].n}\tlast_checked=${channel.lastCheckedAt || 'never'}`
+    )
+  }
+}
+
 async function main() {
   const args = process.argv.slice(2)
   
@@ -259,7 +324,11 @@ async function main() {
       process.exit(1)
     }
 
-    if (args.includes('--all')) {
+    if (args.includes('--list')) {
+      await listCuratedChannels()
+    } else if (args.includes('--curated')) {
+      await ingestCuratedChannels(maxResults)
+    } else if (args.includes('--all')) {
       await ingestAllChannels()
     } else if (args.includes('--channel')) {
       const channelIndex = args.indexOf('--channel')
@@ -273,7 +342,9 @@ async function main() {
       await ingestChannel(channelId, maxResults)
     } else {
       console.log('Usage:')
-      console.log('  npm run ingest -- --all                    - Ingest all channels due for update')
+      console.log('  npm run ingest -- --curated [--limit N]    - Weekly recency for the original catalog')
+      console.log('  npm run ingest -- --list                   - Show curated allowlist + last_checked')
+      console.log('  npm run ingest -- --all                    - Ingest all channels due for update (not for cron)')
       console.log('  npm run ingest -- --channel <channel-id> [--limit N]')
       console.log('\nExamples:')
       console.log('  npm run ingest -- --channel UC_x5XG1OV2P6uZZ5FSM9Ttw --limit 5')

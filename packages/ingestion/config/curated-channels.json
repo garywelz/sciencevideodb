@@ -1,0 +1,24 @@
+{
+  "purpose": "Weekly recency allowlist. Original high-volume catalog only — not sweep-added one-off channels.",
+  "notes": [
+    "Do not run ingest:all on cron: last_checked IS NULL on ~100 sweep channels would firehose YouTube quota.",
+    "Empty registered channels (Physics Girl, Computerphile, Crash Course, …) stay out until a one-time backfill.",
+    "Firestore copy stays on the existing 21:30 ET sync_recent_videos.sh (last 14 days)."
+  ],
+  "channels": [
+    { "channelId": "UCHnyfMqiRRG1u-2MsSQLbXA", "channelName": "Veritasium" },
+    { "channelId": "UCEBb1b_L6zDS3xTUrIALZOw", "channelName": "MIT OpenCourseWare" },
+    { "channelId": "UCpB959t8iPrxQWj7G6n0ctQ", "channelName": "Khan Academy (medicine/science)" },
+    { "channelId": "UC_x5XG1OV2P6uZZ5FSM9Ttw", "channelName": "Khan Academy" },
+    { "channelId": "UCoxcjq-8xIDTYp3uz647V5A", "channelName": "Numberphile" },
+    { "channelId": "UC8uU_wruBMHeeRma49dtZKA", "channelName": "Caltech" },
+    { "channelId": "UCJ0-OtVpF0wOKEqT2Z1HEtA", "channelName": "UC Berkeley" },
+    { "channelId": "UCUHW94eEFW7hkUMVaZz4eDg", "channelName": "MinutePhysics" },
+    { "channelId": "UCYO_jab_esuFRV4b17AJtAw", "channelName": "3Blue1Brown" },
+    { "channelId": "UCsXVk37bltHxD1rDPwtNM8Q", "channelName": "Kurzgesagt – In a Nutshell" },
+    { "channelId": "UCxqAWLTk1CmBvZFPzeZMd9A", "channelName": "FuseSchool" },
+    { "channelId": "UCLnGGRG__uGSPLBLzyhg8dQ", "channelName": "Oxford Mathematics" },
+    { "channelId": "UCtESv1e7ntJaLJYKIO1FoYw", "channelName": "Periodic Videos" },
+    { "channelId": "UCXZCJLdBC09xxGZ6gcdrc6A", "channelName": "SciShow" }
+  ]
+}

@@ -8,6 +8,8 @@
     "ingest": "tsx src/index.ts",
     "ingest:channel": "tsx src/index.ts --channel",
     "ingest:all": "tsx src/index.ts --all",
+    "ingest:curated": "tsx src/index.ts --curated --limit 15",
+    "ingest:curated:list": "tsx src/index.ts --list",
     "test:youtube": "tsx src/youtube/test.ts",
     "add-test-channel": "tsx src/scripts/add-test-channel.ts",
     "add-channels": "tsx src/scripts/add-channels.ts",
