@@ -8,7 +8,7 @@
 #   0 20 * * 0 bash /media/sdcard/scheduler/scout/weekly-channel-recency.sh
 #
 # What this does
-#   Incremental ingest for the 14 original catalog channels in
+#   Incremental ingest for the GLMP/ATAP curated allowlist in
 #   packages/ingestion/config/curated-channels.json (publishedAfter last_checked).
 #   Cheap playlistItems calls. Does not run sweep-glmp-videos.ts.
 #   Does not write Firestore — tonight's sync_recent_videos.sh (21:30, 14-day

@@ -1,24 +1,25 @@
 {
-  "purpose": "Weekly recency allowlist. Original high-volume catalog only — not sweep-added one-off channels.",
+  "purpose": "Weekly recency allowlist aligned to GLMP and ATAP — university lectures and research talks, not popular-science firehoses.",
   "notes": [
     "Do not run ingest:all on cron: last_checked IS NULL on ~100 sweep channels would firehose YouTube quota.",
-    "Empty registered channels (Physics Girl, Computerphile, Crash Course, …) stay out until a one-time backfill.",
+    "Dropped from weekly recency (still in the corpus): SciShow, FuseSchool, Kurzgesagt, MinutePhysics, Periodic Videos, both Khan Academy IDs, Veritasium.",
+    "Computerphile and iBiology are registered but may still have 0 rows until the next curated run.",
     "Firestore copy stays on the existing 21:30 ET sync_recent_videos.sh (last 14 days)."
   ],
   "channels": [
-    { "channelId": "UCHnyfMqiRRG1u-2MsSQLbXA", "channelName": "Veritasium" },
     { "channelId": "UCEBb1b_L6zDS3xTUrIALZOw", "channelName": "MIT OpenCourseWare" },
-    { "channelId": "UCpB959t8iPrxQWj7G6n0ctQ", "channelName": "Khan Academy (medicine/science)" },
-    { "channelId": "UC_x5XG1OV2P6uZZ5FSM9Ttw", "channelName": "Khan Academy" },
-    { "channelId": "UCoxcjq-8xIDTYp3uz647V5A", "channelName": "Numberphile" },
+    { "channelId": "UCLnGGRG__uGSPLBLzyhg8dQ", "channelName": "Oxford Mathematics" },
     { "channelId": "UC8uU_wruBMHeeRma49dtZKA", "channelName": "Caltech" },
     { "channelId": "UCJ0-OtVpF0wOKEqT2Z1HEtA", "channelName": "UC Berkeley" },
-    { "channelId": "UCUHW94eEFW7hkUMVaZz4eDg", "channelName": "MinutePhysics" },
+    { "channelId": "UCoxcjq-8xIDTYp3uz647V5A", "channelName": "Numberphile" },
     { "channelId": "UCYO_jab_esuFRV4b17AJtAw", "channelName": "3Blue1Brown" },
-    { "channelId": "UCsXVk37bltHxD1rDPwtNM8Q", "channelName": "Kurzgesagt – In a Nutshell" },
-    { "channelId": "UCxqAWLTk1CmBvZFPzeZMd9A", "channelName": "FuseSchool" },
-    { "channelId": "UCLnGGRG__uGSPLBLzyhg8dQ", "channelName": "Oxford Mathematics" },
-    { "channelId": "UCtESv1e7ntJaLJYKIO1FoYw", "channelName": "Periodic Videos" },
-    { "channelId": "UCXZCJLdBC09xxGZ6gcdrc6A", "channelName": "SciShow" }
+    { "channelId": "UCYa1WtI-vb_bx-anHdmpNfA", "channelName": "NPTEL-NOC IITM" },
+    { "channelId": "UCf5RZWvpGU0RTBhXBMrc0jw", "channelName": "nanohubtechtalks" },
+    { "channelId": "UC1qc7XW47m9a-zTrBvkW2Dw", "channelName": "iBiology" },
+    { "channelId": "UCsvqEZBO-kNmwuDBbKbfL6A", "channelName": "Science Communication Lab" },
+    { "channelId": "UCUWJVAgUcpvWwKJXba5XoxQ", "channelName": "Howard Hughes Medical Institute (HHMI)" },
+    { "channelId": "UCW1C2xOfXsIzPgjXyuhkw9g", "channelName": "Simons Institute for the Theory of Computing" },
+    { "channelId": "UCwG9512Wm7jSS6Iqshz4Dpg", "channelName": "ACM SIGPLAN" },
+    { "channelId": "UC9-y-6cct5sRBh4iHuT7hKQ", "channelName": "Computerphile" }
   ]
 }
