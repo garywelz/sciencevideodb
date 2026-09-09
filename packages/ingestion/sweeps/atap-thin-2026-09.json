@@ -1,0 +1,74 @@
+{
+  "project": "ATAP",
+  "tag": "atap-sweep",
+  "disciplines": ["mathematics", "cs"],
+  "perQuestionCap": 12,
+  "minDurationSec": 90,
+  "maxDurationSec": 7200,
+  "mute": [
+    "cryptocurrency",
+    "stock price",
+    "tiktok",
+    "chatgpt",
+    "leetcode",
+    "job interview",
+    "wikipedia audio",
+    "wikipedia tts",
+    "kiddie math",
+    "science videos for kids",
+    "neo4j",
+    "feature store",
+    "cs224w",
+    "bunker",
+    "bomb shelter",
+    "surveillance",
+    "podcast",
+    "hyperbolic geometry",
+    "up and atom",
+    "socratica",
+    "abstract algebra",
+    "group homomorphism"
+  ],
+  "questions": {
+    "atap-q1": {
+      "q": "What is the current state of work on representing proofs as structured objects, and how does the eight-role proof-graph vocabulary relate to it?",
+      "queries": [
+        "Girard proof nets lecture",
+        "sequent calculus Gentzen lecture",
+        "Lean 4 theorem proving lecture",
+        "natural deduction proof tree lecture"
+      ],
+      "keep": [
+        "proof net",
+        "girard",
+        "sequent",
+        "gentzen",
+        "natural deduction",
+        "proof assistant",
+        "lean 4",
+        "lean theorem",
+        "coq",
+        "isabelle",
+        "proof tree"
+      ]
+    },
+    "atap-q3": {
+      "q": "What methods exist for measuring structural similarity between labeled directed graphs?",
+      "queries": [
+        "Weisfeiler Leman graph isomorphism lecture",
+        "graph kernel structural similarity lecture",
+        "labeled DAG homomorphism lecture"
+      ],
+      "keep": [
+        "weisfeiler",
+        "graph kernel",
+        "graph isomorphism",
+        "graph homomorphism",
+        "labeled dag",
+        "graph edit",
+        "structural similarity"
+      ]
+    }
+  },
+  "seeds": []
+}

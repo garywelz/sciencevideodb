@@ -1,0 +1,156 @@
+{
+  "project": "GLMP",
+  "tag": "glmp-sweep",
+  "disciplines": ["biology"],
+  "perQuestionCap": 12,
+  "minDurationSec": 90,
+  "maxDurationSec": 7200,
+  "mute": [
+    "c-reactive",
+    "c reactive protein",
+    "inflammation marker",
+    "pokeweed",
+    "chatgpt",
+    "excel formula",
+    "tiktok",
+    "blood test",
+    "hs-crp",
+    "class switch recombination",
+    "antibody class-switch",
+    "neural network tutorial python",
+    "wikipedia audio",
+    "wikipedia tts",
+    "naruto",
+    "darwin's theory",
+    "ankerberg",
+    "creationism",
+    "pulse width modulation",
+    "pwm fan",
+    "pwm controller",
+    "arduino pwm",
+    "diverticul",
+    "ask a nurse",
+    "level up rn",
+    "melanoma",
+    "immunotherapy",
+    "tedx",
+    "ted talk",
+    "hydroxy radical",
+    "drug development",
+    "tf iid",
+    "tfiid",
+    "mediator 10/",
+    "eukaryotes",
+    "nivala",
+    "allen school colloquium"
+  ],
+  "questions": {
+    "glmp-q3": {
+      "q": "What network motifs recur across transcriptional regulatory networks, and what dynamic behaviour does each motif produce?",
+      "queries": [
+        "Uri Alon network motifs lecture",
+        "coherent feed-forward loop gene regulation",
+        "negative autoregulation transcription factor lecture"
+      ],
+      "keep": [
+        "feed-forward",
+        "feedforward",
+        "network motif",
+        "network motifs",
+        "negative autoregulation",
+        "transcriptional regulatory"
+      ]
+    },
+    "glmp-q4": {
+      "q": "Which regulatory circuits exhibit bistability or switch-like behaviour, and what evidence establishes the switch rather than a graded response?",
+      "queries": [
+        "Gardner Collins genetic toggle switch lecture",
+        "hysteresis bistable gene expression lecture",
+        "positive feedback loop bistability bacteria"
+      ],
+      "keep": [
+        "toggle switch",
+        "bistab",
+        "hysteresis",
+        "gardner",
+        "collins",
+        "phenotypic switching"
+      ]
+    },
+    "glmp-q5": {
+      "q": "What synthetic gene circuits have been built and characterised, and how does their designed logic compare to natural circuits?",
+      "queries": [
+        "Elowitz Leibler repressilator lecture",
+        "synthetic oscillator gene circuit lecture",
+        "genetic AND gate synthetic biology lecture"
+      ],
+      "keep": [
+        "repressilator",
+        "elowitz",
+        "synthetic oscillator",
+        "genetic logic",
+        "synthetic gene circuit",
+        "engineered transcriptional"
+      ]
+    },
+    "glmp-q6": {
+      "q": "How are bacterial stress-response regulons organised, and what governs the transition between the resting and induced state?",
+      "queries": [
+        "sigma 32 heat shock lecture microbiology",
+        "stringent response ppGpp lecture",
+        "Cpx envelope stress response lecture"
+      ],
+      "keep": [
+        "sigma 32",
+        "sigma32",
+        "rpoH",
+        "rpoh",
+        "heat shock",
+        "ppgpp",
+        "stringent",
+        "envelope stress",
+        "cpx",
+        "rpoe",
+        "rpoE"
+      ]
+    },
+    "glmp-q9": {
+      "q": "What regulatory logic governs developmental commitment and cell-fate decisions, and how is the decision made irreversible?",
+      "queries": [
+        "Spo0A sporulation Bacillus lecture",
+        "ComK competence Bacillus subtilis lecture",
+        "irreversible cell fate commitment transcription"
+      ],
+      "keep": [
+        "spo0a",
+        "sporulation",
+        "comk",
+        "competence",
+        "bacillus",
+        "cell fate",
+        "lineage commitment"
+      ]
+    },
+    "glmp-q11": {
+      "q": "By what methods have CRP/CAP binding-site sets and position weight matrices been derived and validated?",
+      "queries": [
+        "Stormo information content binding sites lecture",
+        "MEME motif discovery transcription factor lecture",
+        "DNase footprinting assay lecture"
+      ],
+      "keep": [
+        "stormo",
+        "information content",
+        "meme motif",
+        "motif discovery",
+        "dnase footprint",
+        "dNase footprint",
+        "pwm",
+        "position weight",
+        "sequence logo",
+        "jaspar"
+      ]
+    }
+  },
+  "seeds": []
+}

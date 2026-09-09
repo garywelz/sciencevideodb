@@ -15,6 +15,8 @@
     "backfill-transcripts": "tsx src/scripts/backfill-transcripts.ts",
     "sweep:glmp": "tsx src/scripts/sweep-glmp-videos.ts --config sweeps/glmp-next.json",
     "sweep:atap": "tsx src/scripts/sweep-glmp-videos.ts --config sweeps/atap-q1-q4.json",
+    "sweep:glmp-thin": "tsx src/scripts/sweep-glmp-videos.ts --config sweeps/glmp-thin-2026-09.json",
+    "sweep:atap-thin": "tsx src/scripts/sweep-glmp-videos.ts --config sweeps/atap-thin-2026-09.json",
     "test-transcript": "tsx src/scripts/test-transcript-storage.ts",
     "test-transcript-batch": "tsx src/scripts/test-transcript-batch.ts",
     "test-search": "tsx src/scripts/test-search.ts",
