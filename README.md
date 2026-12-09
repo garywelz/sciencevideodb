@@ -116,4 +116,6 @@ npm run ingest
 
 ## License
 
-MIT
+[MIT](LICENSE), copyright Gary Welz / CopernicusAI.
+
+The licence covers this repository's code and Gary Welz's curation (which videos are included and how they are organized). It does not cover the videos, or any data obtained from YouTube (titles, descriptions, transcripts, thumbnails, metadata). Those belong to their owners and are used under YouTube's terms.
