@@ -5,7 +5,7 @@
 - [ ] **Complete API Key Rotation** (See `docs/PENDING_KEY_ROTATION.md`)
   - Check old key usage in Google Cloud Console
   - Verify usage dropped to 0
-  - Delete old exposed key: `AIzaSyD4Zg7--Dx_zFOLkPnol-cQ--ORSFI4NZs`
+  - Delete old exposed key: `[redacted: purged Google API key; see copernicus-collab #9]`
   - Status: Waiting 1-2 days to verify no active usage
 
 ## 🧪 Testing
