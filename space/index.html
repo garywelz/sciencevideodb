@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Science Video Database</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #3b82f6 0%, #a855f7 100%);
+        }
+        .header-bg {
+            background: #8e5a2d;
+        }
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="header-bg text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <div class="text-center">
+                <p class="text-sm uppercase tracking-widest opacity-80 mb-3">
+                    Science Video Database · Gary Welz · CUNY Graduate Center
+                </p>
+                <h1 class="text-4xl sm:text-5xl font-bold mb-4">Curated science videos, searchable by topic</h1>
+                <p class="text-lg sm:text-xl opacity-90 max-w-3xl mx-auto mb-6">
+                    A growing collection of science videos relevant to regulatory biology,
+                    computational genomics, and mathematical reasoning.
+                </p>
+                <div class="mt-6">
+                    <a href="https://storage.googleapis.com/regal-scholar-453620-r7-podcast-storage/videos-database-table.html"
+                       target="_blank" rel="noopener noreferrer"
+                       class="inline-block bg-white text-[#8e5a2d] font-semibold px-8 py-4 rounded-lg hover:bg-orange-50 transition-colors shadow-lg hover:shadow-xl">
+                        🎬 Browse Video Database →
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Prior Work & Research Contributions -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="bg-gradient-to-r from-blue-50 to-purple-50 rounded-xl shadow-lg p-8 mb-8">
+            <h2 class="text-3xl font-bold text-gray-900 mb-6">📚 Role & Status</h2>
+
+            <div class="bg-white rounded-lg p-6 mb-6">
+                <h3 class="text-xl font-semibold text-gray-900 mb-4">Overview</h3>
+                <p class="text-gray-700 mb-4">
+                    The Science Video Database is a curated catalog of scientific video content: 582 videos across
+                    11 YouTube channels, searchable by title, description, and channel name, and filterable by
+                    discipline, year, and caption availability. It is not yet linked to the CopernicusAI Knowledge
+                    Engine's papers, podcasts, or process charts at the data layer.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6 mb-6">
+                <div class="bg-white rounded-lg p-6">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-3">🔬 What This Is</h3>
+                    <ul class="text-sm text-gray-700 space-y-2">
+                        <li>• <strong>Curated Video Collection:</strong> 582 videos from 11 YouTube channels, verified against each channel's real content (audited 2026-07-30)</li>
+                        <li>• <strong>Keyword Search:</strong> matches against title, description, and channel name — not full-text transcript search</li>
+                        <li>• <strong>Multi-Disciplinary Coverage:</strong> Biology, chemistry, computer science, mathematics, physics</li>
+                        <li>• <strong>Not yet built:</strong> cross-linking to CopernicusAI research papers or GLMP/ATAP processes (the schema has fields reserved for this; they're currently empty)</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white rounded-lg p-6">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-3">⚙️ Technical Status</h3>
+                    <ul class="text-sm text-gray-700 space-y-2">
+                        <li>• <strong>Static Catalog:</strong> a JSON file on Google Cloud Storage, rendered by a client-side-filtered HTML table — no backend server or database</li>
+                        <li>• <strong>Caption-Availability Flag:</strong> ~72% of videos are flagged as having captions at ingestion time; this is a stored flag, not independently re-verified, and the transcript text itself isn't stored or searchable</li>
+                        <li>• <strong>Not yet built:</strong> semantic/vector search, full-text transcript search</li>
+                        <li>• <strong>Separate, dormant project:</strong> a GitHub monorepo (garywelz/sciencevideodb) has a real, tested YouTube API client and GCP scaffolding, last active December 2025 — not connected to what's live here</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg p-6">
+                <h3 class="text-lg font-semibold text-gray-900 mb-3">🎯 Position Within CopernicusAI Knowledge Engine</h3>
+                <p class="text-gray-700 mb-3">
+                    The Science Video Database is a standalone catalog today. Its potential role in the CopernicusAI Knowledge Engine:
+                </p>
+                <div class="grid md:grid-cols-2 gap-4 text-sm mb-3">
+                    <ul class="text-gray-700 space-y-1">
+                        <li>• Video content discovery, independent of other Knowledge Engine surfaces for now</li>
+                        <li>• Keyword search across title/description/channel</li>
+                    </ul>
+                    <ul class="text-gray-700 space-y-1">
+                        <li>• Research paper linking — planned, not built (schema field exists, unpopulated)</li>
+                        <li>• AI podcast enhancement — planned, not built</li>
+                    </ul>
+                </div>
+                <p class="text-gray-600 text-sm italic">
+                    This is a working catalog for curating and searching scientific YouTube content. Cross-linking it into
+                    the rest of the CopernicusAI Knowledge Engine is a future step, not a current capability.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Demo -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="bg-gradient-to-r from-blue-50 to-purple-50 rounded-xl p-8">
+            <h2 class="text-3xl font-bold text-gray-900 mb-6">🎬 Live Demo</h2>
+            <div class="bg-white rounded-lg shadow-md p-6 text-center">
+                <p class="text-gray-700 mb-6">
+                    Browse the curated video catalog: keyword search plus category, discipline, year, and caption-availability filters.
+                </p>
+                <a href="https://storage.googleapis.com/regal-scholar-453620-r7-podcast-storage/videos-database-table.html" 
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="inline-flex items-center px-8 py-4 border border-transparent text-lg font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 transition-colors shadow-lg">
+                    🔬 Open Science Video Database
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Milestones -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="bg-white rounded-xl shadow-lg p-8">
+            <h2 class="text-3xl font-bold text-gray-900 mb-6">🚀 Project Milestones</h2>
+            
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-blue-50 rounded-lg p-6">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-3">Prototype (Current)</h3>
+                    <ul class="text-sm text-gray-700 space-y-1">
+                        <li>• 11 channels, 582 videos (audited 2026-07-30)</li>
+                        <li>• Static JSON catalog on GCS</li>
+                        <li>• Caption-availability flag (~72%), not full-text transcript search</li>
+                        <li>• Client-side keyword search UI with filters</li>
+                    </ul>
+                </div>
+
+                <div class="bg-purple-50 rounded-lg p-6">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-3">Alpha (Planned, Unscheduled)</h3>
+                    <ul class="text-sm text-gray-700 space-y-1">
+                        <li>• More channels, larger catalog</li>
+                        <li>• Full-text transcript search</li>
+                        <li>• Cross-linking to CopernicusAI papers/processes</li>
+                        <li>• Improved UX polish</li>
+                    </ul>
+                </div>
+
+                <div class="bg-indigo-50 rounded-lg p-6">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-3">Scaling (Future, Unscheduled)</h3>
+                    <ul class="text-sm text-gray-700 space-y-1">
+                        <li>• Semantic/vector search</li>
+                        <li>• Automated ingestion pipeline</li>
+                        <li>• Admin dashboard</li>
+                        <li>• Automated QA / re-verification</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technical Architecture -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="bg-white rounded-xl shadow-lg p-8">
+            <h2 class="text-3xl font-bold text-gray-900 mb-6">🔧 Technical Architecture</h2>
+            
+            <p class="text-gray-700 mb-6">
+                What's actually live today is deliberately simple. A separate, dormant monorepo
+                (<a href="https://github.com/garywelz/sciencevideodb" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">github.com/garywelz/sciencevideodb</a>,
+                last active December 2025) contains a real, tested YouTube ingestion client and cloud-utility scaffolding, but its
+                database, search engine, and frontend layers were never built or connected to anything live.
+            </p>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-3">Live Today</h3>
+                    <ul class="text-sm text-gray-600 space-y-1">
+                        <li>• Static HTML page (this HF Space)</li>
+                        <li>• JSON catalog on Google Cloud Storage</li>
+                        <li>• Client-side JavaScript search/filter</li>
+                        <li>• No backend server, no database</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-3">Built But Disconnected (separate repo, dormant since Dec 2025)</h3>
+                    <ul class="text-sm text-gray-600 space-y-1">
+                        <li>• YouTube API client (tested, 10/10 passing)</li>
+                        <li>• GCP Secrets Manager / Storage / Vertex AI wiring</li>
+                        <li>• Next.js scaffold, no working pages</li>
+                        <li>• Planned, never built: PostgreSQL, vector DB, search engine, Vercel deployment</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Related Projects -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <h2 class="text-3xl font-bold text-gray-900 mb-6 text-center">🔗 Related Projects</h2>
+        
+        <div class="grid md:grid-cols-2 gap-6">
+            <div class="bg-white rounded-lg shadow-md p-6 card-hover">
+                <h3 class="text-xl font-semibold text-gray-900 mb-3">🔬 CopernicusAI</h3>
+                <p class="text-gray-600 mb-4">
+                    Main knowledge engine that can integrate video content with AI podcasts and research synthesis.
+                </p>
+                <a href="https://huggingface.co/spaces/garywelz/copernicusai" 
+                   class="text-blue-600 hover:text-blue-700 font-semibold"
+                   target="_blank" rel="noopener noreferrer">
+                    Visit CopernicusAI →
+                </a>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-md p-6 card-hover">
+                <h3 class="text-xl font-semibold text-gray-900 mb-3">📚 Research Paper Metadata Database</h3>
+                <p class="text-gray-600 mb-4">
+                    Potential integration for linking videos to research papers and metadata.
+                </p>
+                <a href="https://huggingface.co/spaces/garywelz/metadata_database" 
+                   class="text-blue-600 hover:text-blue-700 font-semibold"
+                   target="_blank" rel="noopener noreferrer">
+                    Visit Metadata Database →
+                </a>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-md p-6 card-hover">
+                <h3 class="text-xl font-semibold text-gray-900 mb-3">🧬 GLMP</h3>
+                <p class="text-gray-600 mb-4">
+                    Biological process visualization that could link to related educational videos.
+                </p>
+                <a href="https://huggingface.co/spaces/garywelz/glmp" 
+                   class="text-blue-600 hover:text-blue-700 font-semibold"
+                   target="_blank" rel="noopener noreferrer">
+                    Explore GLMP →
+                </a>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-md p-6 card-hover">
+                <h3 class="text-xl font-semibold text-gray-900 mb-3">🛠️ Programming Framework</h3>
+                <p class="text-gray-600 mb-4">
+                    Process analysis tool that could utilize video content for process explanations.
+                </p>
+                <a href="https://huggingface.co/spaces/garywelz/programming_framework" 
+                   class="text-blue-600 hover:text-blue-700 font-semibold"
+                   target="_blank" rel="noopener noreferrer">
+                    Explore Framework →
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- How to Cite This Work -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="bg-white rounded-xl shadow-lg p-8">
+            <h2 class="text-3xl font-bold text-gray-900 mb-6">How to Cite This Work</h2>
+            <div class="bg-gray-50 rounded-lg p-6 mb-4">
+                <p class="text-gray-800 font-mono text-lg leading-relaxed mb-4">
+                    Welz, G. (2024–2025). <em>Science Video Database</em>.<br>
+                    Hugging Face Spaces. https://huggingface.co/spaces/garywelz/sciencevideodb
+                </p>
+            </div>
+            <div class="bg-purple-50 rounded-lg p-4">
+                <p class="text-gray-700 mb-2">
+                    This project is a curated, channel-verified catalog of scientific YouTube video content, searchable by keyword.
+                </p>
+                <p class="text-gray-700 font-semibold">
+                    Cross-linking it into the wider CopernicusAI Knowledge Engine is a planned future step, not a current capability.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="gradient-bg text-white py-8 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="text-lg font-semibold mb-2">Science Video Database</p>
+            <p class="text-sm opacity-75">Part of the CopernicusAI Knowledge Engine</p>
+                        <!-- Copernicus suite links: the same line on all seven science Spaces (CopernicusAI, GLMP, ATAP, TDAP, Programming Framework, Metadata Database, Science Video Database). Change it on all seven together. -->
+            <p class="text-sm opacity-90 mt-3">Copernicus science suite:
+                <a href="https://huggingface.co/spaces/garywelz/copernicusai" class="hover:underline" target="_blank" rel="noopener">CopernicusAI</a> ·
+                <a href="https://huggingface.co/spaces/garywelz/glmp" class="hover:underline" target="_blank" rel="noopener">GLMP</a> ·
+                <a href="https://huggingface.co/spaces/garywelz/atap" class="hover:underline" target="_blank" rel="noopener">ATAP</a> ·
+                <a href="https://huggingface.co/spaces/garywelz/tdap" class="hover:underline" target="_blank" rel="noopener">TDAP</a> ·
+                <a href="https://huggingface.co/spaces/garywelz/programming_framework" class="hover:underline" target="_blank" rel="noopener">Programming Framework</a> ·
+                <a href="https://huggingface.co/spaces/garywelz/metadata_database" class="hover:underline" target="_blank" rel="noopener">Metadata Database</a> ·
+                <a href="https://huggingface.co/spaces/garywelz/sciencevideodb" class="hover:underline" target="_blank" rel="noopener">Science Video Database</a>
+            </p>
+            <p class="text-xs opacity-75 mt-4">&copy; 2025&ndash;2026 Gary Welz. Released under the <a href="https://opensource.org/licenses/MIT" target="_blank" rel="noopener" class="hover:underline">MIT License</a>.</p>
+        </div>
+    </footer>
+</body>
+</html>
+
