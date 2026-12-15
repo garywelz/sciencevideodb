@@ -40,7 +40,7 @@ The Science Video Database is a standalone catalog today:
 
 - **Video Content Discovery:** browsable and searchable independent of other Knowledge Engine surfaces
 - **Keyword Search:** across title/description/channel, not transcript text
-- **Research Tools Dashboard** (✅ verified live 2026-07-30) - a separate unified dashboard covering papers, podcasts, and process charts exists and is live at: https://copernicus-frontend-phzp4ie2sq-uc.a.run.app/knowledge-engine. Whether this specific video catalog is surfaced within it hasn't been separately confirmed.
+- **Research Tools Dashboard** (✅ verified live 2026-07-30) - a separate unified dashboard covering papers, podcasts, and process charts exists and is live at: https://www.copernicusai.fyi/knowledge-engine. Whether this specific video catalog is surfaced within it hasn't been separately confirmed.
 - **Research Paper Linking:** planned, not built — the schema reserves `related_papers`/`related_processes` fields, currently empty for all 582 videos
 - **AI Podcast Enhancement:** planned, not built
 
